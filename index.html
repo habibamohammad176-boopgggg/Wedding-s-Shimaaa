@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دعوة زفاف - د. عمر مختار & د. شيماء حردان</title>
+<link href="https://googleapis.com" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Cairo',sans-serif;background:linear-gradient(135deg,#f8e1e5,#dfbfc6);color:#3d262a;min-height:100vh;display:flex;justify-content:center;align-items:center;padding:15px}
+#env{position:fixed;inset:0;background:radial-gradient(circle,#5e3038,#2e151a);display:flex;flex-direction:column;justify-content:center;align-items:center;z-index:99;cursor:pointer}
+.box{width:270px;height:170px;background:#fdf5f6;border-radius:12px;position:relative;display:flex;justify-content:center;align-items:center;border:2px solid #b76e79;box-shadow:0 20px 45px rgba(0,0,0,.5)}
+.box::before{content:'';position:absolute;top:0;left:0;border-left:133px solid transparent;border-right:133px solid transparent;border-top:90px solid #f4dde1}
+.seal{width:76px;height:76px;background:radial-gradient(circle,#d48c96,#964b56);border-radius:50%;z-index:2;display:flex;justify-content:center;align-items:center;color:#fff;font-family:'Aref Ruqaa',serif;font-size:1.2rem;border:2px solid #f9dfe3}
+.hint{color:#f9dfe3;margin-top:20px;font-size:1.1rem}
+.card{display:none;background:#fffafb;max-width:500px;width:100%;border-radius:24px;padding:35px 22px;text-align:center;border:2px solid #b76e79;box-shadow:0 20px 50px rgba(122,62,72,.25)}
+.bism{font-family:'Amiri',serif;font-size:1.45rem;color:#7a3e48;margin-bottom:8px}
+.tag{display:inline-block;background:#b76e79;color:#fff;padding:4px 22px;border-radius:50px;font-family:'Amiri',serif;font-size:1.15rem;margin:6px 0 14px}
+.host{font-size:1rem;color:#5c3a40;line-height:1.6}
+.host strong{font-size:1.25rem;color:#7a3e48;display:block}
+.names{margin:15px 0;padding:14px 8px;background:#fdf2f4;border-radius:16px}
+.cname{font-family:'Aref Ruqaa',serif;font-size:2.1rem;color:#7a3e48;line-height:1.4}
+.conn{font-family:'Amiri',serif;font-size:1.15rem;color:#b76e79;margin:4px 0}
+.info{background:#fff;padding:14px;border-radius:14px;border:1px solid #e8c7cd;margin:16px 0;line-height:1.8;font-size:.95rem}
+.info strong{color:#7a3e48}
+.cd{display:flex;justify-content:center;gap:8px;margin:18px 0}
+.tb{background:#592831;color:#fff;padding:10px 6px;border-radius:12px;min-width:62px;border-bottom:3px solid #c5a059}
+.tb span{display:block;font-size:1.3rem;font-weight:700;color:#f9dfe3}
+.tb small{font-size:.72rem;color:#e6c5ca}
+.note{font-family:'Amiri',serif;font-size:1.15rem;color:#7a3e48;margin:14px 0 18px}
+.btn{display:block;width:100%;padding:12px;border-radius:50px;text-decoration:none;font-weight:700;font-size:.92rem;margin-bottom:10px;border:none;cursor:pointer;font-family:'Cairo',sans-serif}
+.btn1{background:#964b56;color:#fff}
+.btn2{background:#fff;color:#7a3e48;border:1.5px solid #b76e79}
+.rsvp{margin-top:18px;padding-top:15px;border-top:1px dashed #b76e79}
+.inp{width:100%;padding:10px;border-radius:12px;border:1px solid #dfb6bd;font-family:'Cairo',sans-serif;margin:8px 0;text-align:center}
+</style>
+</head>
+<body>
+
+<div id="env" onclick="document.getElementById('env').style.display='none';document.getElementById('card').style.display='block';">
+  <div class="box"><div class="seal">ع &amp; ش</div></div>
+  <div class="hint">🌸 اضغط هنا لفتح دعوة الزفاف 🌸</div>
+</div>
+
+<div class="card" id="card">
+  <div class="bism">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
+  <div class="tag">دعوة زفاف</div>
+  <div class="host">يتشرف الأستاذ<strong>محمد حردان</strong>بدعوة سيادتكم لحضور حفل زفاف</div>
+  <div class="names">
+    <div class="cname">الدكتُور / عُمَر مُختار</div>
+    <div class="conn">على نجلته</div>
+    <div class="cname">الدكتُورَة / شَيمَاءُ حَردَان</div>
+  </div>
+  <div class="info">
+    <div><strong>📅 التاريخ:</strong> الخميس 24 / 12 / 2026</div>
+    <div><strong>⏰ الموعد:</strong> الساعة السابعة مساءً</div>
+    <div><strong>🏛️ المكان:</strong> نادي مياه القاهرة</div>
+    <div><strong>📍 العنوان:</strong> شارع أحمد سعيد - أمام تاكي</div>
+  </div>
+  <div class="cd" id="cd">
+    <div class="tb"><span id="d">00</span><small>يوم</small></div>
+    <div class="tb"><span id="h">00</span><small>ساعة</small></div>
+    <div class="tb"><span id="m">00</span><small>دقيقة</small></div>
+    <div class="tb"><span id="s">00</span><small>ثانية</small></div>
+  </div>
+  <div class="note">حضوركم يشرفنا وتكتمل به فرحتنا<br>العاقبة لديكم بالمسرات ✨</div>
+  <a href="https://google.com" target="_blank" class="btn btn1">📍 موقع القاعة على الخريطة</a>
+  <a href="https://google.com،+الجنزوري،+الظاهر،+القاهرة" target="_blank" class="btn btn2">🗓️ حفظ الموعد في التقويم</a>
+  <div class="rsvp">
+    <div><strong>💌 يسعدنا تأكيد حضوركم</strong></div>
+    <input type="text" id="gname" class="inp" placeholder="اكتب اسمك هنا...">
+    <button type="button" class="btn btn1" onclick="sendWA()">تأكيد الحضور عبر واتساب ✅</button>
+  </div>
+</div>
+
+<script>
+var wDate = new Date("Dec 24, 2026 19:00:00").getTime();
+setInterval(function(){
+  var dist = wDate - new Date().getTime();
+  if(dist < 0){ document.getElementById("cd").innerHTML = "ألف مبروك للعروسين 🎉"; return; }
+  document.getElementById("d").innerText = String(Math.floor(dist / 86400000)).padStart(2,'0');
+  document.getElementById("h").innerText = String(Math.floor((dist % 86400000) / 3600000)).padStart(2,'0');
+  document.getElementById("m").innerText = String(Math.floor((dist % 3600000) / 60000)).padStart(2,'0');
+  document.getElementById("s").innerText = String(Math.floor((dist % 60000) / 1000)).padStart(2,'0');
+}, 1000);
+
+function sendWA(){
+  var n = document.getElementById("gname").value.trim();
+  if(!n){ alert("من فضلك اكتب اسمك أولاً"); return; }
+  var phone = "201000000000";
+  var msg = "ألف مبروك! معكم (" + n + ")، أؤكد حضوري لحفل زفاف د. عمر مختار ود. شيماء حردان يوم الخميس 24/12 إن شاء الله 💍🌸";
+  window.open("https://wa.me" + phone + "?text=" + encodeURIComponent(msg), "_blank");
+}
+</script>
+</body>
+</html>
